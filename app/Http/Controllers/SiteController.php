@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Site;
+use App\Http\Requests\StoreSiteRequest;
 use Illuminate\Http\Request;
 
 class SiteController extends Controller
@@ -29,15 +30,8 @@ class SiteController extends Controller
     /**
      * Store a newly created site in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSiteRequest $request)
     {
-        $request->validate([
-            'site_code' => 'required|string|unique:site,site_code|max:255',
-            'name' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
-            'country' => 'required|string|size:2',
-        ]);
-
         Site::create([
             'site_code' => $request->site_code,
             'name' => $request->name,
@@ -59,15 +53,8 @@ class SiteController extends Controller
     /**
      * Update the specified site in storage.
      */
-    public function update(Request $request, Site $site)
+    public function update(StoreSiteRequest $request, Site $site)
     {
-        $request->validate([
-            'site_code' => 'required|string|max:255|unique:site,site_code,' . $site->id,
-            'name' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
-            'country' => 'required|string|size:2',
-        ]);
-
         $site->update([
             'site_code' => $request->site_code,
             'name' => $request->name,

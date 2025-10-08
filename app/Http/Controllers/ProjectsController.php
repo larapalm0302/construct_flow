@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Projects;
+use App\Http\Requests\StoreProjectsRequest;
 use Illuminate\Http\Request;
 
 class ProjectsController extends Controller
@@ -29,15 +30,8 @@ class ProjectsController extends Controller
     /**
      * Store a newly created project in storage.
      */
-    public function store(Request $request)
+    public function store(StoreProjectsRequest $request)
     {
-        $request->validate([
-            'project_code' => 'required|string|unique:construct,project_code|max:255',
-            'name' => 'required|string|max:255',
-            'status' => 'required|in:planned,active,on_hold,completed,cancelled',
-            'start_date' => 'required|date',
-        ]);
-
         Projects::create([
             'project_code' => $request->project_code,
             'name' => $request->name,
@@ -59,15 +53,8 @@ class ProjectsController extends Controller
     /**
      * Update the specified project in storage.
      */
-    public function update(Request $request, Projects $project)
+    public function update(StoreProjectsRequest $request, Projects $project)
     {
-        $request->validate([
-            'project_code' => 'required|string|max:255|unique:construct,project_code,' . $project->id,
-            'name' => 'required|string|max:255',
-            'status' => 'required|in:planned,active,on_hold,completed,cancelled',
-            'start_date' => 'required|date',
-        ]);
-
         $project->update([
             'project_code' => $request->project_code,
             'name' => $request->name,
